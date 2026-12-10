@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Create Bill | Bayababa Traders{% endblock %}
+
+{% block content %}
+<section class="form-card billing-card">
+    <span class="eyebrow">BAYABABA TRADERS</span>
+    <h1>Create New Bill</h1>
+    <p class="subtitle">Select a customer, add products and record payment.</p>
+
+    <form method="POST" id="bill-form">
+        <label for="customer_id">Customer *</label>
+        <select id="customer_id" name="customer_id" required>
+            <option value="">Choose customer</option>
+            {% for c in customers %}
+            <option value="{{ c.id }}">
+                {{ c.name }} — {{ c.phone }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <div id="bill-items">
+            <div class="bill-line">
+                <label>Product *</label>
+                <select name="product_id" class="product-select" required>
+                    <option value="">Choose product</option>
+                    {% for p in products %}
+                    <option value="{{ p.id }}" data-price="{{ p.selling_price }}" data-stock="{{ p.stock }}"
+                        data-gst="{{ p.gst_rate }}" data-unit="{{ p.unit }}">
+                        {{ p.name }} — ₹{{ "%.2f"|format(p.selling_price) }}
+                        (Stock: {{ p.stock }} {{ p.unit }})
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <label>Quantity</label>
+                <input name="quantity" type="number" min="0.001" step="0.001" value="1" class="quantity" required>
+
+                <p class="line-total">Line total: ₹0.00</p>
+                <button type="button" class="remove-line"
+                    onclick="this.closest('.bill-line').remove(); calculateBill();">
+                    Remove item
+                </button>
+            </div>
+        </div>
+
+        <button type="button" class="secondary-btn" id="add-line">
+            + Add Another Product
+        </button>
+
+        <label for="discount">Discount (₹)</label>
+        <input type="number" id="discount" name="discount" min="0" step="0.01" value="0" required>
+
+        <div class="bill-summary">
+            <p>Subtotal: <strong id="subtotal">₹0.00</strong></p>
+            <p>Estimated GST: <strong id="tax">₹0.00</strong></p>
+            <p>Discount: <strong id="discount-view">₹0.00</strong></p>
+            <h2>Total: <span id="total">₹0.00</span></h2>
+        </div>
+
+        <label for="amount_paid">Amount Paid Now (₹)</label>
+        <input type="number" name="amount_paid" id="amount_paid" min="0" step="0.01" value="0" required>
+
+        <label for="payment_method">Payment Method</label>
+        <select name="payment_method" id="payment_method" required>
+            <option value="Cash">Cash</option>
+            <option value="UPI">UPI</option>
+            <option value="Card">Card</option>
+        </select>
+
+        <label for="reference">Payment Reference (optional)</label>
+        <input type="text" name="reference" id="reference" maxlength="100"
+            placeholder="UPI transaction ID or card reference">
+
+        <p id="balance-preview">Remaining balance: ₹0.00</p>
+
+        <button type="submit" class="primary-btn">
+            Save Bill and Payment
+        </button>
+    </form>
+</section>
+
+
+{% endblock %}

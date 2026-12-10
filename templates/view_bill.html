@@ -1,0 +1,161 @@
+
+{% extends "base.html" %}
+
+{% block title %}View Bill | BAYABABA TRADERS{% endblock %}
+
+{% block content %}
+
+<section class="view-bill-page">
+    <div class="view-bill-container">
+
+        <div class="view-bill-header">
+            <div>
+                <span class="view-bill-eyebrow">BAYABABA TRADERS</span>
+                <h1>Bill Details</h1>
+                <p>Review your invoice and payment information.</p>
+            </div>
+
+            <button type="button" onclick="window.print()"
+                    class="view-bill-print">
+                Print Bill
+            </button>
+        </div>
+
+        <div class="view-bill-card">
+
+            <div class="view-bill-brand">
+                <div>
+                    <h2>BAYABABA TRADERS</h2>
+                    <p>Sales Invoice</p>
+                </div>
+
+                <div class="view-bill-number">
+                    <span>Bill Number</span>
+                    <strong>{{ bill.bill_number }}</strong>
+                    <small>{{ bill.bill_date }}</small>
+                </div>
+            </div>
+
+            <div class="view-bill-customer">
+                <h3>Bill To</h3>
+                <p><strong>{{ bill.customer_name }}</strong></p>
+
+                {% if bill.customer_phone %}
+                    <p>Phone: {{ bill.customer_phone }}</p>
+                {% endif %}
+
+                {% if bill.customer_address %}
+                    <p>Address: {{ bill.customer_address }}</p>
+                {% endif %}
+
+                {% if bill.customer_email %}
+                    <p>Email: {{ bill.customer_email }}</p>
+                {% endif %}
+            </div>
+
+            <div class="view-bill-table-wrapper">
+                <table class="view-bill-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Unit Price</th>
+                            <th>Tax</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in items %}
+                        <tr>
+                            <td>{{ item.product_name }}</td>
+                            <td>
+                                {{ item.quantity }} {{ item.unit or "" }}
+                            </td>
+                            <td>
+                                ₹{{ "%.2f"|format(item.unit_price|float) }}
+                            </td>
+                            <td>
+                                ₹{{ "%.2f"|format(item.line_tax|float) }}
+                            </td>
+                            <td>
+                                ₹{{ "%.2f"|format(item.line_total|float) }}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5">No bill items found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="view-bill-totals">
+                <div>
+                    <span>Subtotal</span>
+                    <strong>₹{{ "%.2f"|format(bill.subtotal|float) }}</strong>
+                </div>
+
+                <div>
+                    <span>Discount</span>
+                    <strong>₹{{ "%.2f"|format(bill.discount|float) }}</strong>
+                </div>
+
+                <div>
+                    <span>Tax</span>
+                    <strong>₹{{ "%.2f"|format(bill.tax_amount|float) }}</strong>
+                </div>
+
+                <div class="view-bill-grand-total">
+                    <span>Grand Total</span>
+                    <strong>₹{{ "%.2f"|format(bill.total|float) }}</strong>
+                </div>
+
+                <div>
+                    <span>Amount Paid</span>
+                    <strong>₹{{ "%.2f"|format(paid_amount) }}</strong>
+                </div>
+
+                <div class="view-bill-due">
+                    <span>Balance Due</span>
+                    <strong>₹{{ "%.2f"|format(due_amount) }}</strong>
+                </div>
+            </div>
+
+            <div class="view-bill-payment-history">
+                <h3>Payment History</h3>
+
+                {% if payments %}
+                    {% for payment in payments %}
+                    <div class="view-bill-payment-row">
+                        <span>
+                            {{ payment.payment_date }}
+                            — {{ payment.method or "Payment" }}
+                        </span>
+                        <strong>
+                            ₹{{ "%.2f"|format(payment.amount|float) }}
+                        </strong>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <p>No payments recorded yet.</p>
+                {% endif %}
+            </div>
+
+            <div class="view-bill-status">
+                <span>Bill Status</span>
+                <strong>{{ bill.status }}</strong>
+            </div>
+
+        </div>
+
+        <div class="view-bill-actions">
+            <a href="{{ url_for('bill_history') }}">← Bill History</a>
+            <a href="{{ url_for('create_bill') }}">＋ Create Another Bill</a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

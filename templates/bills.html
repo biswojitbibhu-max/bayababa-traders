@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+{% block title %}Bill History | Bayababa Traders{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div>
+        <span class="eyebrow">SALES MANAGEMENT</span>
+        <h1>Bill History</h1>
+        <p>Review invoices, collections and outstanding balances.</p>
+    </div>
+    <a class="primary-btn" href="{{ url_for('billing') }}">+ Create Bill</a>
+</section>
+
+<div class="table-card table-scroll">
+    <table>
+        <thead>
+            <tr>
+                <th>Bill Number</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Paid</th>
+                <th>Balance</th>
+                <th>Status</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for b in bills %}
+            <tr>
+                <td>{{ b.bill_number }}</td>
+                <td>{{ b.customer_name }}</td>
+                <td>{{ b.bill_date }}</td>
+                <td>₹{{ "%.2f"|format(b.total) }}</td>
+                <td>₹{{ "%.2f"|format(b.paid) }}</td>
+                <td>₹{{ "%.2f"|format(b.total - b.paid) }}</td>
+                <td>{{ b.status }}</td>
+                <td>
+                    <a href="{{ url_for('bill_detail', bill_id=b.id) }}">
+                        View / Pay
+                    </a>
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="8" class="empty-state">No bills created yet.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

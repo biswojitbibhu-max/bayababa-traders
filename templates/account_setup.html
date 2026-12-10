@@ -1,0 +1,201 @@
+
+{% extends "base.html" %}
+
+{% block title %}Account Setup | BAYABABA TRADERS{% endblock %}
+
+{% block content %}
+
+<section class="account-setup-page">
+    <div class="account-setup-container">
+
+        <!-- PAGE HEADER -->
+        <div class="account-setup-header">
+            <span class="account-eyebrow">BAYABABA TRADERS</span>
+            <h1>Account <span>Setup</span></h1>
+            <p>Create and manage your business financial accounts.</p>
+        </div>
+
+        <!-- ACCOUNT FORM -->
+        <div class="account-setup-card">
+
+            <div class="account-card-heading">
+                <div class="account-icon">₹</div>
+                <div>
+                    <h2>Create New Account</h2>
+                    <p>Enter the details of your business account.</p>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('account_setup') }}">
+
+                <div class="account-form-grid">
+
+                    <div class="form-group">
+                        <label for="account_name">Account Name *</label>
+                        <input
+                            type="text"
+                            id="account_name"
+                            name="account_name"
+                            placeholder="e.g. Main Cash Account"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="account_number">Account Number</label>
+                        <input
+                            type="text"
+                            id="account_number"
+                            name="account_number"
+                            placeholder="Enter account number"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="account_type">Account Type *</label>
+                        <select id="account_type" name="account_type" required>
+                            <option value="">Select account type</option>
+                            <option value="Cash">Cash</option>
+                            <option value="Bank">Bank Account</option>
+                            <option value="UPI">UPI Account</option>
+                            <option value="Credit">Credit Account</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bank_name">Bank / Provider Name</label>
+                        <input
+                            type="text"
+                            id="bank_name"
+                            name="bank_name"
+                            placeholder="e.g. SBI, HDFC, Google Pay"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="opening_balance">Opening Balance (₹) *</label>
+                        <input
+                            type="number"
+                            id="opening_balance"
+                            name="opening_balance"
+                            min="0"
+                            step="0.01"
+                            value="0.00"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="account_holder">Account Holder</label>
+                        <input
+                            type="text"
+                            id="account_holder"
+                            name="account_holder"
+                            placeholder="Enter account holder name"
+                        >
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="description">Description</label>
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="3"
+                            placeholder="Add notes about this account..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="account-form-actions">
+                    <button type="reset" class="account-reset-btn">
+                        Reset Form
+                    </button>
+
+                    <button type="submit" class="account-submit-btn">
+                        + Create Account
+                    </button>
+                </div>
+
+            </form>
+        </div>
+        
+        <!-- SAVED ACCOUNTS -->
+        <div class="account-setup-card saved-accounts">
+
+            <div class="account-card-heading">
+                <div class="account-icon">₹</div>
+                <div>
+                    <h2>Your Business Accounts</h2>
+                    <p>View your saved financial accounts.</p>
+                </div>
+            </div>
+
+            {% if accounts %}
+                {% for account in accounts %}
+
+                    <div class="account-item">
+                        <h3>{{ account["account_name"] }}</h3>
+
+                        <p>
+                            <strong>Account Type:</strong>
+                            {{ account["account_type"] }}
+                        </p>
+
+                        {% if account["bank_name"] %}
+                            <p>
+                                <strong>Bank / Provider:</strong>
+                                {{ account["bank_name"] }}
+                            </p>
+                        {% endif %}
+
+                        {% if account["account_number"] %}
+                            <p>
+                                <strong>Account Number:</strong>
+                                {{ account["account_number"] }}
+                            </p>
+                        {% endif %}
+
+                        <p>
+                            <strong>Opening Balance:</strong>
+                            ₹{{ "%.2f"|format(account["opening_balance"]) }}
+                        </p>
+
+                        {% if account["account_holder"] %}
+                            <p>
+                                <strong>Account Holder:</strong>
+                                {{ account["account_holder"] }}
+                            </p>
+                        {% endif %}
+
+                        {% if account["description"] %}
+                            <p>{{ account["description"] }}</p>
+                        {% endif %}
+                    </div>
+
+                {% endfor %}
+            {% else %}
+                <p>No accounts added yet. Create your first account above.</p>
+            {% endif %}
+
+        </div>
+
+
+        <!-- QUICK LINKS -->
+        <div class="account-quick-links">
+            <a href="{{ url_for('accounts_dashboard') }}">
+                ← Accounts Dashboard
+            </a>
+
+            <a href="{{ url_for('account_transactions') }}">
+                View Transactions →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+
+{% endblock %}

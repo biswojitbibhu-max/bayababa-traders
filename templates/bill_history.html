@@ -1,0 +1,211 @@
+{% extends "base.html" %}
+
+{% block title %}Bill History | BAYABABA TRADERS{% endblock %}
+
+{% block content %}
+
+<section class="bill-history-page">
+
+    <div class="bill-history-container">
+
+        <!-- PAGE HEADER -->
+        <div class="bill-history-header">
+            <div>
+                <span class="bill-history-eyebrow">
+                    BAYABABA TRADERS
+                </span>
+
+                <h1>Bill History</h1>
+
+                <p>
+                    View, search and manage all your customer bills.
+                </p>
+            </div>
+
+            <a href="{{ url_for('create_bill') }}" class="bill-history-create-btn">
+                + Create New Bill
+            </a>
+        </div>
+
+        <!-- SUMMARY CARDS -->
+        <div class="bill-history-summary">
+
+            <div class="bill-summary-card">
+                <span>Total Bills</span>
+                <h2>{{ bills|length }}</h2>
+            </div>
+
+            <div class="bill-summary-card">
+                <span>Total Bill Amount</span>
+                <h2>
+                    ₹{{ "%.2f"|format(
+                    bills|sum(attribute='total_amount')
+                    ) }}
+                </h2>
+            </div>
+
+            <div class="bill-summary-card">
+                <span>Total Paid</span>
+                <h2>
+                    ₹{{ "%.2f"|format(
+                    bills|sum(attribute='paid_amount')
+                    ) }}
+                </h2>
+            </div>
+
+            <div class="bill-summary-card">
+                <span>Balance Due</span>
+                <h2>
+                    ₹{{ "%.2f"|format(
+                    bills|sum(attribute='due_amount')
+                    ) }}
+                </h2>
+            </div>
+
+        </div>
+
+        <!-- SEARCH -->
+        <div class="bill-history-search">
+            <input type="text" id="billSearch" placeholder="Search by bill number, customer name..."
+                onkeyup="searchBills()">
+        </div>
+
+        <!-- BILL TABLE -->
+        <div class="bill-history-table-wrapper">
+
+            <table class="bill-history-table" id="billTable">
+
+                <thead>
+                    <tr>
+                        <th>Bill No.</th>
+                        <th>Date</th>
+                        <th>Customer</th>
+                        <th>Total Amount</th>
+                        <th>Paid Amount</th>
+                        <th>Due Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for bill in bills %}
+
+                    <tr>
+                        <td>
+                            <strong>
+                                {{ bill.bill_number }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            {{ bill.bill_date }}
+                        </td>
+
+                        <td>
+                            {{ bill.customer_name }}
+                        </td>
+
+                        <td class="amount-cell">
+                            ₹{{ "%.2f"|format(
+                            bill.total_amount|float
+                            ) }}
+                        </td>
+
+                        <td class="paid-cell">
+                            ₹{{ "%.2f"|format(
+                            bill.paid_amount|float
+                            ) }}
+                        </td>
+
+                        <td class="due-cell">
+                            ₹{{ "%.2f"|format(
+                            bill.due_amount|float
+                            ) }}
+                        </td>
+
+
+                        <td>
+                            {% if bill.due_amount|float <= 0.005 %} <span class="bill-status paid">Paid</span>
+                                {% elif bill.paid_amount|float > 0 %}
+                                <span class="bill-status partial">Partial</span>
+                                {% else %}
+                                <span class="bill-status unpaid">Unpaid</span>
+                                {% endif %}
+                        </td>
+
+
+                        <td>
+                            <div class="bill-action-buttons">
+
+                                <a href="{{ url_for(
+                                        'view_bill',
+                                        bill_id=bill.id
+                                    ) }}" class="bill-view-btn">
+                                    View
+                                </a>
+
+                                <button type="button" class="bill-print-btn" onclick="window.print()">
+                                    Print
+                                </button>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="8" class="bill-empty">
+                            <div class="bill-empty-content">
+                                <h3>No Bills Found</h3>
+                                <p>
+                                    You have not created any bills yet.
+                                </p>
+
+                                <a href="{{ url_for('create_bill') }}" class="bill-history-create-btn">
+                                    Create Your First Bill
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="bill-history-footer">
+            <p>
+                Showing {{ bills|length }} bill(s)
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+    function searchBills() {
+        const input = document.getElementById("billSearch");
+        const filter = input.value.toLowerCase();
+        const table = document.getElementById("billTable");
+        const rows = table.querySelectorAll("tbody tr");
+
+        rows.forEach(function (row) {
+            const text = row.textContent.toLowerCase();
+
+            if (text.includes(filter)) {
+                row.style.display = "";
+            } else {
+                row.style.display = "none";
+            }
+        });
+    }
+</script>
+
+{% endblock %}

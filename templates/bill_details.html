@@ -1,0 +1,654 @@
+
+{% extends "base.html" %}
+
+{% block title %}Bill Details | BAYABABA TRADERS{% endblock %}
+
+{% block content %}
+
+<section class="bill-details-page">
+
+    <div class="bill-details-container">
+
+        <!-- HEADER -->
+        <div class="bill-details-header no-print">
+            <div>
+                <span class="bill-details-eyebrow">
+                    BAYABABA TRADERS
+                </span>
+                <h1>Bill Details</h1>
+                <p>View your invoice and payment information.</p>
+            </div>
+
+            <div class="bill-details-header-actions">
+                <a href="{{ url_for('bill_history') }}"
+                   class="bill-back-btn">
+                    ← Bill History
+                </a>
+
+                <button onclick="window.print()"
+                        type="button"
+                        class="bill-print-main-btn">
+                    Print Invoice
+                </button>
+            </div>
+        </div>
+
+        <!-- INVOICE -->
+        <div class="invoice-card">
+
+            <!-- INVOICE TOP -->
+            <div class="invoice-top">
+                <div class="invoice-brand">
+                    <div class="invoice-logo">BT</div>
+
+                    <div>
+                        <h2>BAYABABA TRADERS</h2>
+                        <p>Quality Products, Trusted Service</p>
+                    </div>
+                </div>
+
+                <div class="invoice-heading">
+                    <h1>INVOICE</h1>
+                    <p>
+                        <strong>Invoice No:</strong>
+                        {{ bill.bill_number }}
+                    </p>
+                    <p>
+                        <strong>Date:</strong>
+                        {{ bill.bill_date }}
+                    </p>
+                </div>
+            </div>
+
+            <div class="invoice-divider"></div>
+
+            <!-- CUSTOMER INFORMATION -->
+            <div class="invoice-information">
+
+                <div class="invoice-customer">
+                    <span class="invoice-label">BILLED TO</span>
+
+                    <h3>{{ bill.customer_name }}</h3>
+
+                    {% if bill.customer_phone %}
+                    <p>
+                        <strong>Phone:</strong>
+                        {{ bill.customer_phone }}
+                    </p>
+                    {% endif %}
+
+                    {% if bill.customer_address %}
+                    <p>
+                        <strong>Address:</strong>
+                        {{ bill.customer_address }}
+                    </p>
+                    {% endif %}
+                </div>
+
+                <div class="invoice-status-box">
+                    <span class="invoice-label">PAYMENT STATUS</span>
+
+                    {% if bill.due_amount|float <= 0 %}
+                        <span class="bill-status paid">PAID</span>
+                    {% elif bill.paid_amount|float > 0 %}
+                        <span class="bill-status partial">PARTIALLY PAID</span>
+                    {% else %}
+                        <span class="bill-status unpaid">UNPAID</span>
+                    {% endif %}
+                </div>
+
+            </div>
+
+            <!-- PRODUCT TABLE -->
+            <div class="invoice-table-wrapper">
+
+                <table class="invoice-table">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Price</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in items %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+
+                            <td>
+                                <strong>{{ item.product_name }}</strong>
+                            </td>
+
+                            <td>{{ item.quantity }}</td>
+
+                            <td>
+                                ₹{{ "%.2f"|format(item.price|float) }}
+                            </td>
+
+                            <td>
+                                ₹{{ "%.2f"|format(item.amount|float) }}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="invoice-empty">
+                                No product items found.
+                            </td>
+                        </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- TOTALS -->
+            <div class="invoice-bottom">
+
+                <div class="invoice-note">
+                    <h3>Thank You!</h3>
+                    <p>
+                        Thank you for choosing BAYABABA TRADERS.
+                        We appreciate your business.
+                    </p>
+                </div>
+
+                <div class="invoice-totals">
+
+                    <div class="invoice-total-row">
+                        <span>Subtotal</span>
+                        <strong>
+                            ₹{{ "%.2f"|format(
+                                bill.total_amount|float
+                            ) }}
+                        </strong>
+                    </div>
+
+                    <div class="invoice-total-row">
+                        <span>Paid Amount</span>
+                        <strong class="invoice-paid">
+                            ₹{{ "%.2f"|format(
+                                bill.paid_amount|float
+                            ) }}
+                        </strong>
+                    </div>
+
+                    <div class="invoice-total-row invoice-grand-total">
+                        <span>Balance Due</span>
+                        <strong>
+                            ₹{{ "%.2f"|format(
+                                bill.due_amount|float
+                            ) }}
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER -->
+            <div class="invoice-footer">
+                <p>This is a computer-generated invoice.</p>
+                <p><strong>BAYABABA TRADERS</strong></p>
+            </div>
+
+        </div>
+
+        <!-- BOTTOM ACTIONS -->
+        <div class="bill-details-bottom-actions no-print">
+
+            <a href="{{ url_for('bill_history') }}"
+               class="bill-back-btn">
+                Back to Bill History
+            </a>
+
+            <button onclick="window.print()"
+                    type="button"
+                    class="bill-print-main-btn">
+                Print Bill
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+.bill-details-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 20px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+    color: #172033;
+    font-family: Arial, sans-serif;
+}
+
+.bill-details-container {
+    width: 100%;
+    max-width: 1150px;
+    margin: 0 auto;
+}
+
+.bill-details-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.bill-details-eyebrow {
+    color: #4f46e5;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.bill-details-header h1 {
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.bill-details-header p {
+    color: #64748b;
+}
+
+.bill-details-header-actions,
+.bill-details-bottom-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.bill-back-btn,
+.bill-print-main-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.bill-back-btn {
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #dbe2ea;
+}
+
+.bill-print-main-btn {
+    color: #ffffff;
+    background: linear-gradient(135deg, #4f46e5, #2563eb);
+}
+
+.bill-back-btn:hover,
+.bill-print-main-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.15);
+}
+
+.invoice-card {
+    padding: 40px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+}
+
+.invoice-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.invoice-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.invoice-logo {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #4f46e5, #06b6d4);
+    font-size: 22px;
+    font-weight: 900;
+}
+
+.invoice-brand h2 {
+    font-size: 22px;
+    margin-bottom: 7px;
+}
+
+.invoice-brand p,
+.invoice-heading p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+.invoice-heading {
+    text-align: right;
+}
+
+.invoice-heading h1 {
+    color: #4f46e5;
+    font-size: 30px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.invoice-heading strong {
+    color: #334155;
+}
+
+.invoice-divider {
+    height: 2px;
+    margin: 28px 0;
+    background: linear-gradient(90deg, #4f46e5, #06b6d4, #e2e8f0);
+}
+
+.invoice-information {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.invoice-label {
+    display: block;
+    margin-bottom: 12px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.invoice-customer h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.invoice-customer p {
+    color: #475569;
+    font-size: 14px;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.invoice-status-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.bill-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.bill-status.paid {
+    color: #047857;
+    background: #d1fae5;
+}
+
+.bill-status.partial {
+    color: #92400e;
+    background: #fef3c7;
+}
+
+.bill-status.unpaid {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.invoice-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-bottom: 30px;
+}
+
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.invoice-table thead {
+    background: #eef2ff;
+}
+
+.invoice-table th {
+    padding: 15px 12px;
+    color: #3730a3;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.invoice-table td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.invoice-table td:first-child {
+    color: #64748b;
+}
+
+.invoice-empty {
+    text-align: center;
+    color: #64748b;
+}
+
+.invoice-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.invoice-note {
+    flex: 1;
+    min-width: 200px;
+}
+
+.invoice-note h3 {
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.invoice-note p {
+    max-width: 350px;
+    color: #64748b;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.invoice-totals {
+    width: 100%;
+    max-width: 340px;
+}
+
+.invoice-total-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.invoice-total-row span {
+    color: #64748b;
+}
+
+.invoice-paid {
+    color: #059669;
+}
+
+.invoice-grand-total {
+    margin-top: 5px;
+    padding: 17px 15px;
+    border-radius: 10px;
+    background: #eef2ff;
+    border-bottom: none;
+}
+
+.invoice-grand-total span,
+.invoice-grand-total strong {
+    color: #3730a3;
+    font-size: 16px;
+}
+
+.invoice-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 35px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.invoice-footer strong {
+    color: #334155;
+}
+
+.bill-details-bottom-actions {
+    justify-content: space-between;
+    margin-top: 25px;
+}
+
+@media (max-width: 700px) {
+    .bill-details-page {
+        padding: 22px 12px;
+    }
+
+    .bill-details-header h1 {
+        font-size: 26px;
+    }
+
+    .invoice-card {
+        padding: 20px 14px;
+        border-radius: 12px;
+    }
+
+    .invoice-top {
+        flex-direction: column;
+    }
+
+    .invoice-heading {
+        text-align: left;
+    }
+
+    .invoice-brand h2 {
+        font-size: 17px;
+    }
+
+    .invoice-table th,
+    .invoice-table td {
+        padding: 12px 9px;
+        font-size: 12px;
+    }
+
+    .invoice-bottom {
+        flex-direction: column;
+    }
+
+    .invoice-totals {
+        max-width: 100%;
+    }
+
+    .invoice-footer {
+        flex-direction: column;
+    }
+}
+
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .bill-details-page {
+        min-height: auto;
+        padding: 0;
+        background: #ffffff !important;
+    }
+
+    .bill-details-container {
+        max-width: 100%;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .invoice-card {
+        padding: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .invoice-table-wrapper {
+        overflow: visible;
+    }
+
+    .invoice-table {
+        width: 100%;
+    }
+
+    .invoice-table tr {
+        break-inside: avoid;
+    }
+
+    .invoice-table th,
+    .invoice-table td {
+        color: #000000;
+        border-color: #cccccc;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .invoice-divider {
+        background: #999999;
+    }
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Shop Management{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <header class="navbar">
+        <section class="hero">
+
+
+
+            <a href="/" class="bayababa-logo">
+
+
+                <span class="logo-text">
+                    <span class="logo-main">BAYABABA</span>
+                    <span class="logo-sub">T R A D E R S</span>
+                </span>
+            </a>
+
+
+            <nav>
+
+
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('about_us') }}">About Us</a>
+
+                <a href="{{ url_for('products') }}">Products</a>
+                <a href="{{ url_for('contact_us') }}">Contact Us</a>
+
+
+                <li class="nav-dropdown">
+                    <a href="{{ url_for('accounts_dashboard') }}" class="billing-menu-link">
+                        Accounts Dashboard
+                        <span class="dropdown-arrow">▾</span>
+                    </a>
+
+                    <ul class="billing-dropdown">
+                        <li>
+                            <a href="{{ url_for('account_setup') }}">
+                                Account Setup
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('account_transactions') }}">
+                                Account Transactions
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('add_expense') }}">
+                                Add Expense
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('transfer_funds') }}">
+                                Transfer Funds
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('account_reports') }}">
+                                Account Reports
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ url_for('pay_online') }}">
+                                Pay Online
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+
+
+                <li class="nav-dropdown">
+                    <a href="{{ url_for('billing_dashboard') }}" class="billing-menu-link">
+                        Billing & Payments <span class="dropdown-arrow">▾</span>
+                    </a>
+
+                    <ul class="billing-dropdown">
+                        <li>
+                            <a href="{{ url_for('add_customer') }}">Add Customer</a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('product_list') }}">Product List</a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('add_product') }}">Add Product</a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('create_bill') }}">Create Bill</a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('bill_history') }}">Bill History</a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('bill_details', bill_id=1) }}">Bill Details & Invoice</a>
+                        </li>
+                        <li>
+                            <a href="{{ url_for('find_bill_payment') }}">Add Payment to Existing Bill</a>
+                        </li>
+                    </ul>
+                </li>
+
+
+
+            </nav>
+    </header>
+
+    <main class="container">
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+        <div class="alert {{ category }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+
+    </main>
+    </section>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

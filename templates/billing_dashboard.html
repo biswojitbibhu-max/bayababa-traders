@@ -1,0 +1,120 @@
+
+{% extends "base.html" %}
+
+{% block title %}Billing Dashboard | BAYABABA TRADERS{% endblock %}
+
+{% block content %}
+
+<section class="billing-dashboard">
+
+    <div class="billing-dashboard-hero">
+        <div class="billing-hero-content">
+            <span class="billing-eyebrow">BAYABABA TRADERS</span>
+            <h1>Billing & <span>Payments</span></h1>
+            <p>
+                Manage customers, products, invoices and payments
+                from one convenient billing dashboard.
+            </p>
+        </div>
+
+        <div class="billing-hero-icon">₹</div>
+    </div>
+
+    <div class="billing-dashboard-container">
+
+        <div class="billing-welcome">
+            <div>
+                <span class="billing-section-label">MANAGEMENT PANEL</span>
+                <h2>Billing Dashboard</h2>
+                <p>Select an option below to manage your business.</p>
+            </div>
+
+            <a href="{{ url_for('create_bill') }}"
+               class="billing-primary-btn">
+                + Create New Bill
+            </a>
+        </div>
+
+        <div class="billing-menu-grid">
+
+            <a href="{{ url_for('add_customer') }}"
+               class="billing-action-card">
+                <div class="billing-action-icon">👥</div>
+                <span class="billing-action-number">01</span>
+                <h3>Add Customer</h3>
+                <p>Register customers and manage their contact details.</p>
+                <span class="billing-action-link">Open Customer Form →</span>
+            </a>
+
+            <a href="{{ url_for('product_list') }}"
+               class="billing-action-card">
+                <div class="billing-action-icon">📦</div>
+                <span class="billing-action-number">02</span>
+                <h3>Product List</h3>
+                <p>View available products, prices and stock quantities.</p>
+                <span class="billing-action-link">View Products →</span>
+            </a>
+
+            <a href="{{ url_for('add_product') }}"
+               class="billing-action-card">
+                <div class="billing-action-icon">➕</div>
+                <span class="billing-action-number">03</span>
+                <h3>Add Product</h3>
+                <p>Add new products with selling prices and stock.</p>
+                <span class="billing-action-link">Add New Product →</span>
+            </a>
+
+            <a href="{{ url_for('create_bill') }}"
+               class="billing-action-card billing-highlight-card">
+                <div class="billing-action-icon">🧾</div>
+                <span class="billing-action-number">04</span>
+                <h3>Create Bill</h3>
+                <p>Select a customer, add products and generate an invoice.</p>
+                <span class="billing-action-link">Create Invoice →</span>
+            </a>
+
+            <a href="{{ url_for('bill_history') }}"
+               class="billing-action-card">
+                <div class="billing-action-icon">📚</div>
+                <span class="billing-action-number">05</span>
+                <h3>Bill History</h3>
+                <p>Search and review previously generated bills.</p>
+                <span class="billing-action-link">View Bill History →</span>
+            </a>
+
+            <a href="{{ url_for('bill_history') }}"
+               class="billing-action-card">
+                <div class="billing-action-icon">📄</div>
+                <span class="billing-action-number">06</span>
+                <h3>Bill Details & Invoice</h3>
+                <p>Open a bill from history to view or print its invoice.</p>
+                <span class="billing-action-link">Find an Invoice →</span>
+            </a>
+
+            <a href="{{ url_for('find_bill_payment') }}"
+               class="billing-action-card billing-payment-card">
+                <div class="billing-action-icon">💳</div>
+                <span class="billing-action-number">07</span>
+                <h3>Add Payment</h3>
+                <p>Record a partial or full payment against an existing bill.</p>
+                <span class="billing-action-link">Record Payment →</span>
+            </a>
+
+        </div>
+
+        <div class="billing-dashboard-note">
+            <span class="billing-note-icon">ℹ</span>
+            <div>
+                <h3>Keep your billing records organized</h3>
+                <p>
+                    Record payments against the correct bill and maintain
+                    an accurate outstanding balance for every customer.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

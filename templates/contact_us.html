@@ -1,0 +1,206 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+Contact Us | BAYABABA TRADERS
+{% endblock %}
+
+{% block content %}
+
+<section class="contact-page">
+
+    <!-- HERO SECTION -->
+    <div class="contact-hero">
+
+        <div class="contact-hero-content">
+            <span class="contact-tag">GET IN TOUCH</span>
+
+            <h1>
+                Let's Start a
+                <span>Conversation.</span>
+            </h1>
+
+            <p>
+                Have a question about our products or services?
+                We are here to help. Contact BAYABABA TRADERS
+                and let us know how we can assist you.
+            </p>
+
+            <a href="#contact-details" class="contact-hero-btn">
+                Contact Our Team <span>→</span>
+            </a>
+        </div>
+
+        
+
+    </div>
+
+    <!-- CONTACT DETAILS -->
+    <section class="contact-details-section" id="contact-details">
+
+        <div class="contact-section-heading">
+            <span class="contact-tag">CONTACT INFORMATION</span>
+            <h2>We'd Love to <span>Hear From You</span></h2>
+            <p>Choose a contact method that works best for you.</p>
+        </div>
+
+        <div class="contact-info-grid">
+
+            <div class="contact-info-card">
+                <div class="contact-info-icon">📍</div>
+                <h3>Our Location</h3>
+                <p>
+                    Add your shop's complete address here
+                    so customers can find you easily.
+                </p>
+                <span class="contact-info-label">VISIT OUR SHOP</span>
+            </div>
+
+            <div class="contact-info-card">
+                <div class="contact-info-icon">📞</div>
+                <h3>Call Us</h3>
+                <p>
+                    Have a question? Call us during your
+                    business hours for assistance.
+                </p>
+                <span class="contact-info-label">PHONE SUPPORT</span>
+            </div>
+
+            <div class="contact-info-card">
+                <div class="contact-info-icon">✉️</div>
+                <h3>Email Us</h3>
+                <p>
+                    Send us your questions and enquiries.
+                    We will respond as soon as possible.
+                </p>
+                <span class="contact-info-label">EMAIL SUPPORT</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section class="contact-form-section">
+
+        <div class="contact-form-info">
+            <span class="contact-tag">SEND A MESSAGE</span>
+
+            <h2>How Can We <span>Help You?</span></h2>
+
+            <p>
+                Fill out the form with your details and message.
+                Please provide accurate contact information so
+                we can get back to you.
+            </p>
+
+            <div class="contact-promise">
+                <span>✓</span>
+                Friendly customer assistance
+            </div>
+
+            <div class="contact-promise">
+                <span>✓</span>
+                Product and order enquiries
+            </div>
+
+            <div class="contact-promise">
+                <span>✓</span>
+                Clear and helpful communication
+            </div>
+
+            <div class="contact-decorative">
+                <span>✦</span>
+                <span>✧</span>
+                <span>✦</span>
+            </div>
+        </div>
+
+        <div class="contact-form-card">
+
+            <h3>Send Us a Message</h3>
+            <p class="contact-form-subtitle">
+                Complete the details below.
+            </p>
+
+            <form action="{{ url_for('contact_us') }}" method="POST">
+
+                <div class="contact-input-row">
+                    <div class="contact-field">
+                        <label for="contact-name">Full Name</label>
+                        <input
+                            type="text"
+                            id="contact-name"
+                            name="name"
+                            placeholder="Enter your name"
+                            required
+                        >
+                    </div>
+
+                    <div class="contact-field">
+                        <label for="contact-phone">Phone Number</label>
+                        <input
+                            type="tel"
+                            id="contact-phone"
+                            name="phone"
+                            placeholder="Enter phone number"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="contact-field">
+                    <label for="contact-email">Email Address</label>
+                    <input
+                        type="email"
+                        id="contact-email"
+                        name="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="contact-field">
+                    <label for="contact-subject">Subject</label>
+                    <input
+                        type="text"
+                        id="contact-subject"
+                        name="subject"
+                        placeholder="What is your enquiry about?"
+                        required
+                    >
+                </div>
+
+                <div class="contact-field">
+                    <label for="contact-message">Your Message</label>
+                    <textarea
+                        id="contact-message"
+                        name="message"
+                        rows="5"
+                        placeholder="Write your message here..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="contact-submit-btn">
+                    Send Message <span>→</span>
+                </button>
+
+            </form>
+
+        </div>
+    </section>
+
+    <!-- BOTTOM CTA -->
+    <section class="contact-bottom">
+        <span class="contact-tag">BAYABABA TRADERS</span>
+        <h2>Thank You for Connecting With Us.</h2>
+        <p>We appreciate your interest and look forward to assisting you.</p>
+
+        <a href="{{ url_for('products') }}" class="contact-hero-btn">
+            Explore Products →
+        </a>
+    </section>
+
+</section>
+
+{% endblock %}

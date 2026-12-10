@@ -1,0 +1,250 @@
+
+{% extends "base.html" %}
+
+{% block title %}Account Transactions | BAYABABA TRADERS{% endblock %}
+
+{% block content %}
+
+<section class="transactions-page">
+    <div class="transactions-container">
+
+        <!-- PAGE HEADER -->
+        <header class="transactions-header">
+            <div>
+                <span class="transactions-eyebrow">BAYABABA TRADERS</span>
+                <h1>Account <span>Transactions</span></h1>
+                <p>Monitor your shop's income, expenses and account movements.</p>
+            </div>
+
+            <a href="{{ url_for('add_expense') }}" class="add-transaction-btn">
+                + Add Expense
+            </a>
+        </header>
+
+        <!-- SUMMARY CARDS -->
+        <div class="transaction-summary">
+
+            <div class="summary-card income-card">
+                <div class="summary-icon">↗</div>
+                <div>
+                    <p>Total Income</p>
+                    <h2>₹{{ "%.2f"|format(total_income|default(0)|float) }}</h2>
+                </div>
+            </div>
+
+            <div class="summary-card expense-card">
+                <div class="summary-icon">↘</div>
+                <div>
+                    <p>Total Expenses</p>
+                    <h2>₹{{ "%.2f"|format(total_expenses|default(0)|float) }}</h2>
+                </div>
+            </div>
+
+            <div class="summary-card balance-card">
+                <div class="summary-icon">₹</div>
+                <div>
+                    <p>Net Movement</p>
+                    <h2>₹{{ "%.2f"|format(net_movement|default(0)|float) }}</h2>
+                </div>
+            </div>
+
+            <div class="summary-card count-card">
+                <div class="summary-icon">#</div>
+                <div>
+                    <p>Total Transactions</p>
+                    <h2>{{ transactions|default([])|length }}</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- TRANSACTION TABLE -->
+        <div class="transactions-card">
+
+            <div class="transactions-card-header">
+                <div>
+                    <h2>Transaction History</h2>
+                    <p>Search and review your recorded transactions.</p>
+                </div>
+
+                <a href="{{ url_for('account_setup') }}" class="secondary-btn">
+                    Manage Accounts
+                </a>
+            </div>
+
+            <!-- SEARCH AND FILTER -->
+            <form method="GET"
+                  action="{{ url_for('account_transactions') }}"
+                  class="transaction-filters">
+
+                <div class="search-field">
+                    <label for="search">Search</label>
+                    <input
+                        type="search"
+                        id="search"
+                        name="search"
+                        value="{{ request.args.get('search', '') }}"
+                        placeholder="Search description or reference..."
+                    >
+                </div>
+
+                <div class="filter-field">
+                    <label for="type">Transaction Type</label>
+                    <select id="type" name="type">
+                        <option value="">All Types</option>
+                        <option value="Income"
+                            {% if request.args.get('type') == 'Income' %}selected{% endif %}>
+                            Income
+                        </option>
+                        <option value="Expense"
+                            {% if request.args.get('type') == 'Expense' %}selected{% endif %}>
+                            Expense
+                        </option>
+                        <option value="Transfer"
+                            {% if request.args.get('type') == 'Transfer' %}selected{% endif %}>
+                            Transfer
+                        </option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="from_date">From Date</label>
+                    <input
+                        type="date"
+                        id="from_date"
+                        name="from_date"
+                        value="{{ request.args.get('from_date', '') }}"
+                    >
+                </div>
+
+                <div class="filter-field">
+                    <label for="to_date">To Date</label>
+                    <input
+                        type="date"
+                        id="to_date"
+                        name="to_date"
+                        value="{{ request.args.get('to_date', '') }}"
+                    >
+                </div>
+
+                <div class="filter-actions">
+                    <button type="submit" class="filter-btn">Apply Filters</button>
+                    <a href="{{ url_for('account_transactions') }}"
+                       class="clear-btn">Clear</a>
+                </div>
+
+            </form>
+
+            <!-- TABLE -->
+            <div class="transaction-table-wrapper">
+                <table class="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date</th>
+                            <th>Reference</th>
+                            <th>Account</th>
+                            <th>Description</th>
+                            <th>Type</th>
+                            <th>Payment Method</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for transaction in transactions|default([]) %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+
+                            <td>
+                                {{ transaction['transaction_date']|default(transaction['created_at']|default('—')) }}
+                            </td>
+
+                            <td>
+                                <span class="reference-code">
+                                    {{ transaction['reference']|default(transaction['reference_number']|default('—')) }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ transaction['account_name']|default('—') }}
+                            </td>
+
+                            <td class="description-cell">
+                                {{ transaction['description']|default('—') }}
+                            </td>
+
+                            <td>
+                                {% set txn_type = transaction['transaction_type']|default(transaction['type']|default('Other')) %}
+                                <span class="type-badge
+                                    {% if txn_type|lower == 'income' %}type-income
+                                    {% elif txn_type|lower == 'expense' %}type-expense
+                                    {% elif txn_type|lower == 'transfer' %}type-transfer
+                                    {% else %}type-other{% endif %}">
+                                    {{ txn_type }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ transaction['payment_method']|default('—') }}
+                            </td>
+
+                            <td class="amount-cell">
+                                ₹{{ "%.2f"|format(transaction['amount']|default(0)|float) }}
+                            </td>
+
+                            <td>
+                                {% set txn_status = transaction['status']|default('Completed') %}
+                                <span class="status-badge
+                                    {% if txn_status|lower == 'completed' or txn_status|lower == 'paid' %}status-completed
+                                    {% elif txn_status|lower == 'pending' %}status-pending
+                                    {% elif txn_status|lower == 'failed' or txn_status|lower == 'cancelled' %}status-failed
+                                    {% else %}status-other{% endif %}">
+                                    {{ txn_status }}
+                                </span>
+                            </td>
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="9" class="empty-transactions">
+                                <div class="empty-icon">↔</div>
+                                <h3>No transactions found</h3>
+                                <p>Transactions will appear here when they are recorded.</p>
+                                <a href="{{ url_for('add_expense') }}" class="add-transaction-btn">
+                                    Add an Expense
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="transactions-footer">
+                <span>
+                    Showing {{ transactions|default([])|length }} transaction(s)
+                </span>
+
+                <a href="{{ url_for('accounts_dashboard') }}">
+                    ← Back to Accounts Dashboard
+                </a>
+            </div>
+
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="transaction-quick-links">
+            <a href="{{ url_for('account_setup') }}">Account Setup</a>
+            <a href="{{ url_for('add_expense') }}">Add Expense</a>
+            <a href="{{ url_for('transfer_funds') }}">Transfer Funds</a>
+            <a href="{{ url_for('account_reports') }}">Account Reports</a>
+        </div>
+
+    </div>
+</section>
+
+
+
+{% endblock %}

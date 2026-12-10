@@ -1,0 +1,251 @@
+
+{% extends "base.html" %}
+
+{% block title %}Accounts Dashboard | BAYABABA TRADERS{% endblock %}
+
+{% block content %}
+
+<section class="accounts-dashboard">
+
+    <!-- HERO SECTION -->
+    <div class="accounts-hero">
+        <div class="accounts-hero-content">
+            <span class="accounts-eyebrow">BAYABABA TRADERS</span>
+            <h1>Accounts <span>Dashboard</span></h1>
+            <p>
+                Manage your cash, bank accounts, UPI receipts,
+                credits, debits and business transactions in one place.
+            </p>
+
+            <div class="accounts-actions">
+                <a href="{{ url_for('accounts_dashboard') }}" class="account-btn primary-btn">
+                 Accounts
+                </a>
+
+                <a href="{{ url_for('account_transactions') }}" class="account-btn secondary-btn">
+                    View Transactions
+                </a>
+            </div>
+        </div>
+
+        <div class="accounts-hero-icon">
+            <div class="hero-icon-circle">
+                <span>₹</span>
+            </div>
+            <div class="hero-icon-label">Business Finance</div>
+        </div>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="accounts-summary">
+
+        <div class="summary-card balance-card">
+            <div class="summary-top">
+                <span class="summary-label">Total Account Balance</span>
+                <span class="summary-icon">₹</span>
+            </div>
+
+            <h2>
+                ₹{{ "%.2f"|format(total_balance|default(0)|float) }}
+            </h2>
+
+            <p>Opening balances plus recorded credits minus debits</p>
+        </div>
+
+        <div class="summary-card credit-card">
+            <div class="summary-top">
+                <span class="summary-label">Total Credits</span>
+                <span class="summary-icon">↗</span>
+            </div>
+
+            <h2>
+                ₹{{ "%.2f"|format(total_credit|default(0)|float) }}
+            </h2>
+
+            <p>Money received into accounts</p>
+        </div>
+
+        <div class="summary-card debit-card">
+            <div class="summary-top">
+                <span class="summary-label">Total Debits</span>
+                <span class="summary-icon">↙</span>
+            </div>
+
+            <h2>
+                ₹{{ "%.2f"|format(total_debit|default(0)|float) }}
+            </h2>
+
+            <p>Money paid out from accounts</p>
+        </div>
+
+        <div class="summary-card count-card">
+            <div class="summary-top">
+                <span class="summary-label">Active Accounts</span>
+                <span class="summary-icon">▤</span>
+            </div>
+
+            <h2>{{ active_accounts|default(0) }}</h2>
+
+            <p>Currently active business accounts</p>
+        </div>
+
+    </div>
+
+    <!-- ACCOUNT BALANCES -->
+    <div class="accounts-panel">
+
+        <div class="panel-header">
+            <div>
+                <span class="section-eyebrow">YOUR FINANCES</span>
+                <h2>Account Balances</h2>
+                <p>Review each account and its current balance.</p>
+            </div>
+
+            <a href="{{ url_for('accounts_dashboard') }}" class="panel-link">
+                View All →
+            </a>
+        </div>
+
+        {% if accounts %}
+        <div class="accounts-table-wrap">
+            <table class="accounts-table">
+                <thead>
+                    <tr>
+                        <th>Account Name</th>
+                        <th>Account Type</th>
+                        <th>Opening Balance</th>
+                        <th>Current Balance</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for account in accounts %}
+                    <tr>
+                        <td>
+                            <div class="account-name-cell">
+                                <div class="account-avatar">
+                                    {{ account.account_name[:1]|upper }}
+                                </div>
+                                <strong>{{ account.account_name }}</strong>
+                            </div>
+                        </td>
+
+                        <td>{{ account.account_type }}</td>
+
+                        <td>
+                            ₹{{ "%.2f"|format(account.opening_balance|default(0)|float) }}
+                        </td>
+
+                        <td class="balance-value">
+                            ₹{{ "%.2f"|format(account.current_balance|default(0)|float) }}
+                        </td>
+
+                        <td>
+                            {% if account.is_active %}
+                            <span class="status-active">Active</span>
+                            {% else %}
+                            <span class="status-inactive">Inactive</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="accounts-empty">
+            <div class="empty-icon">₹</div>
+            <h3>No Accounts Yet</h3>
+            <p>Create your first account to start tracking business money.</p>
+            <a href="{{ url_for('accounts_dashboard') }}" class="account-btn primary-btn">
+                Set Up Accounts
+            </a>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- RECENT TRANSACTIONS -->
+    <div class="accounts-panel transactions-panel">
+
+        <div class="panel-header">
+            <div>
+                <span class="section-eyebrow">LATEST ACTIVITY</span>
+                <h2>Recent Transactions</h2>
+                <p>See the latest recorded credits and debits.</p>
+            </div>
+
+            <a href="{{ url_for('account_transactions') }}" class="panel-link">
+                View All →
+            </a>
+        </div>
+
+        {% if transactions %}
+        <div class="accounts-table-wrap">
+            <table class="accounts-table transactions-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Account</th>
+                        <th>Category</th>
+                        <th>Payment Method</th>
+                        <th>Reference</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for transaction in transactions %}
+                    <tr>
+                        <td>{{ transaction.transaction_date }}</td>
+
+                        <td>{{ transaction.account_name }}</td>
+
+                        <td>
+                            {{ transaction.category }}
+                        </td>
+
+                        <td>
+                            {{ transaction.payment_method or "—" }}
+                        </td>
+
+                        <td>
+                            {{ transaction.reference or "—" }}
+                        </td>
+
+                        <td>
+                            {% if transaction.transaction_type == "CREDIT" %}
+                            <span class="transaction-credit">CREDIT</span>
+                            {% else %}
+                            <span class="transaction-debit">DEBIT</span>
+                            {% endif %}
+                        </td>
+
+                        <td class="{% if transaction.transaction_type == 'CREDIT' %}amount-credit{% else %}amount-debit{% endif %}">
+                            {% if transaction.transaction_type == "CREDIT" %}+{% else %}−{% endif %}
+                            ₹{{ "%.2f"|format(transaction.amount|default(0)|float) }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="transactions-empty">
+            <span class="empty-transaction-icon">↔</span>
+            <h3>No Transactions Recorded</h3>
+            <p>
+                Credits and debits will appear here after transactions
+                have been recorded in the accounting system.
+            </p>
+        </div>
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+{% endblock %}

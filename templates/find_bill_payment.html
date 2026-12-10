@@ -1,0 +1,118 @@
+
+{% extends "base.html" %}
+
+{% block title %}Find Bill | BAYABABA TRADERS{% endblock %}
+
+{% block content %}
+
+<section class="find-bill-page">
+
+    <div class="find-bill-container">
+
+        <!-- PAGE HEADER -->
+        <div class="find-bill-header">
+            <span class="find-bill-eyebrow">BAYABABA TRADERS</span>
+            <h1>Find <span>Bill</span></h1>
+            <p>Search and access your customer billing records quickly.</p>
+        </div>
+
+        <!-- SEARCH FORM -->
+        <div class="find-bill-card">
+
+            <div class="find-bill-icon">⌕</div>
+
+            <h2>Search Billing Records</h2>
+            <p>Enter the bill number to find a particular bill.</p>
+
+            <form method="POST" action="{{ url_for('find_bill') }}">
+
+                <div class="find-bill-form-group">
+                    <label for="bill_number">Bill Number</label>
+
+                    <input
+                        type="text"
+                        id="bill_number"
+                        name="bill_number"
+                        placeholder="Enter bill number"
+                        value="{{ request.form.get('bill_number', '') }}"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="find-bill-button">
+                    Search Bill <span>→</span>
+                </button>
+
+            </form>
+
+            <a href="{{ url_for('billing_dashboard') }}"
+               class="find-bill-back">
+                ← Back to Billing Dashboard
+            </a>
+
+        </div>
+
+        <!-- SEARCH RESULTS -->
+        {% if bill %}
+
+        <div class="found-bill-card">
+
+            <div class="found-bill-heading">
+                <div>
+                    <span class="found-bill-label">SEARCH RESULT</span>
+                    <h2>Bill Found</h2>
+                </div>
+
+                <span class="found-bill-status">Available</span>
+            </div>
+
+            <div class="found-bill-details">
+
+                <div class="found-bill-item">
+                    <span>Bill Number</span>
+                    <strong>{{ bill['bill_number'] }}</strong>
+                </div>
+
+                <div class="found-bill-item">
+                    <span>Bill Date</span>
+                    <strong>{{ bill['bill_date'] }}</strong>
+                </div>
+
+                <div class="found-bill-item">
+                    <span>Customer</span>
+                    <strong>{{ bill['customer_name'] }}</strong>
+                </div>
+
+                <div class="found-bill-item">
+                    <span>Total Amount</span>
+                    <strong>₹{{ bill['total_amount'] }}</strong>
+                </div>
+
+                <div class="found-bill-item">
+                    <span>Paid Amount</span>
+                    <strong>₹{{ bill['paid_amount'] }}</strong>
+                </div>
+
+                <div class="found-bill-item">
+                    <span>Balance Due</span>
+                    <strong>₹{{ bill['balance_amount'] }}</strong>
+                </div>
+
+            </div>
+
+            {% if bill.get('id') %}
+            <a href="{{ url_for('bill_history') }}"
+               class="found-bill-history-button">
+                View Bill History →
+            </a>
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

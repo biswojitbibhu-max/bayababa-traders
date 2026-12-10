@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}Product List | BAYABABA TRADERS{% endblock %}
+
+{% block content %}
+
+<section class="product-list-page">
+
+    <div class="product-list-container">
+
+        <!-- PAGE HEADER -->
+        <div class="product-list-header">
+
+            <div class="product-list-heading">
+                <span class="product-list-eyebrow">BAYABABA TRADERS</span>
+
+                <h1>Product Inventory</h1>
+
+                <p>
+                    Manage your products, prices, and available stock
+                    in one place.
+                </p>
+            </div>
+
+            <a href="{{ url_for('add_product') }}" class="add-product-btn">
+                <span>＋</span> Add New Product
+            </a>
+
+        </div>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="product-flash-messages">
+            {% for category, message in messages %}
+            <div class="product-flash {{ category }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <!-- SUMMARY CARDS -->
+        <div class="product-summary-grid">
+
+            <div class="product-summary-card">
+                <div class="product-summary-icon">📦</div>
+                <div>
+                    <span>Total Products</span>
+                    <h2>{{ products|length }}</h2>
+                </div>
+            </div>
+
+            <div class="product-summary-card">
+                <div class="product-summary-icon">₹</div>
+                <div>
+                    <span>Inventory Status</span>
+                    <h2>Available</h2>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- PRODUCT TABLE -->
+        <div class="product-table-card">
+
+            <div class="product-table-header">
+                <div>
+                    <h2>All Products</h2>
+                    <p>Review and manage your inventory.</p>
+                </div>
+
+                <div class="product-count">
+                    {{ products|length }} Products
+                </div>
+            </div>
+
+            <div class="product-table-wrapper">
+
+                <table class="product-table">
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for product in products %}
+                        <tr>
+
+                            <td class="product-id">
+                                #{{ product.id }}
+                            </td>
+
+                            <td>
+                                <div class="product-name-cell">
+                                    <div class="product-table-icon">📦</div>
+
+                                    <div>
+                                        <strong>{{ product.name }}</strong>
+                                        <small>Product ID: {{ product.id }}</small>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td>
+                                {{ product.category or "General" }}
+                            </td>
+
+                            <td class="product-price">
+                                ₹{{ "%.2f"|format(product.price|float) }}
+                            </td>
+
+                            <td>
+                                {{ product.stock }}
+                            </td>
+
+                            <td>
+                                {% if product.stock|int > 10 %}
+                                <span class="stock-badge in-stock">
+                                    In Stock
+                                </span>
+                                {% elif product.stock|int > 0 %}
+                                <span class="stock-badge low-stock">
+                                    Low Stock
+                                </span>
+                                {% else %}
+                                <span class="stock-badge out-stock">
+                                    Out of Stock
+                                </span>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <div class="product-action-buttons">
+
+                                    <a href="{{ url_for('edit_product', product_id=product.id) }}"
+                                        class="product-edit-btn" title="Edit product">
+                                        Edit
+                                    </a>
+
+                                    <form method="POST"
+                                        action="{{ url_for('delete_product', product_id=product['id']) }}"
+                                        onsubmit="return confirm('Are you sure you want to delete this product?');">
+
+                                        <button type="submit" class="delete-product-btn">
+                                            Delete
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7">
+                                <div class="empty-products">
+                                    <div class="empty-products-icon">📦</div>
+
+                                    <h3>No Products Found</h3>
+
+                                    <p>
+                                        You have not added any products yet.
+                                        Start by adding your first product.
+                                    </p>
+
+                                    <a href="{{ url_for('add_product') }}" class="add-product-btn">
+                                        ＋ Add First Product
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER ACTION -->
+        <div class="product-list-footer">
+            <a href="{{ url_for('billing_dashboard') }}">
+                ← Back to Billing Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

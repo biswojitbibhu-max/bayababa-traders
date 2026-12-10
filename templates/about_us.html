@@ -1,0 +1,362 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+About Us | BAYABABA TRADERS
+{% endblock %}
+
+{% block content %}
+
+<!-- ABOUT HERO -->
+<section class="about-hero">
+
+    <div class="about-hero-content">
+
+        <span class="about-label">ABOUT BAYABABA TRADERS</span>
+
+        <h1>
+            Built on Trust.<br>
+            <span>Driven by Quality.</span>
+        </h1>
+
+        <p>
+            Welcome to BAYABABA TRADERS. We believe that a great
+            business begins with quality products, honest service,
+            and lasting relationships with our customers.
+            Our goal is to make every shopping experience reliable,
+            convenient, and satisfying.
+        </p>
+
+        <a href="{{ url_for('products') }}" class="about-btn">
+            Explore Our Products →
+        </a>
+
+    </div>
+
+    
+
+</section>
+
+
+<!-- OUR STORY -->
+
+<section class="bayababa-story" id="our-story">
+
+    <div class="story-container">
+
+        <!-- Left: Story content -->
+        <div class="story-content">
+
+            <span class="story-eyebrow">
+                <span class="story-line"></span>
+                THE STORY BEHIND OUR STORE
+            </span>
+
+            <h2>
+                More Than Products.
+                <span>A Story of Trust.</span>
+            </h2>
+
+            <p class="story-intro">
+                Every home has a dream. Every dream begins with
+                the right foundation. At BAYABABA TRADERS, we
+                help bring those dreams to life.
+            </p>
+
+            <p class="story-description">
+                From elegant tiles and beautiful marble to
+                dependable sanitaryware, electrical essentials
+                and everyday home appliances, we bring a wide
+                range of products together under one roof.
+                Our focus is simple — quality products, honest
+                service and relationships that last.
+            </p>
+
+            <div class="story-values">
+
+                <div class="story-value">
+                    <span class="value-number">01</span>
+                    <div>
+                        <h3>Our Beginning</h3>
+                        <p>Built around the needs of homes, families
+                        and local businesses.</p>
+                    </div>
+                </div>
+
+                <div class="story-value">
+                    <span class="value-number">02</span>
+                    <div>
+                        <h3>Our Promise</h3>
+                        <p>Helping customers find the right products
+                        with care and confidence.</p>
+                    </div>
+                </div>
+
+                <div class="story-value">
+                    <span class="value-number">03</span>
+                    <div>
+                        <h3>Our Future</h3>
+                        <p>Growing through trust, quality and
+                        long-term customer relationships.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <a href="{{ url_for('products') }}" class="story-button">
+                EXPLORE OUR PRODUCTS
+                <span>↗</span>
+            </a>
+
+        </div>
+
+        <!-- Right: Decorative story visual -->
+        <div class="story-visual">
+
+            <div class="story-image-frame">
+                <img
+                    src="{{ url_for('static', filename='home5.jfif') }}"
+                    alt="Beautiful home interior representing BAYABABA TRADERS"
+                >
+
+                <div class="story-image-overlay"></div>
+
+                <div class="story-image-caption">
+                    <span>BUILDING BETTER SPACES</span>
+                    <h3>Your Home.<br>Our Commitment.</h3>
+                </div>
+            </div>
+
+            <div class="story-stamp">
+                <span class="stamp-top">BAYABABA</span>
+                <span class="stamp-star">✦</span>
+                <span class="stamp-bottom">TRADERS</span>
+            </div>
+
+            <div class="story-floating-note">
+                <span class="note-icon">✦</span>
+                <div>
+                    <strong>Quality & Trust</strong>
+                    <p>At the heart of everything we do.</p>
+                </div>
+            </div>
+
+            <span class="story-decoration story-decoration-one"></span>
+            <span class="story-decoration story-decoration-two"></span>
+
+        </div>
+
+    </div>
+
+    <!-- Product categories -->
+    <div class="story-categories">
+
+        <div class="story-category">
+            <span>01 / FINISHES</span>
+            <h3>Tiles & Marble</h3>
+            <p>Style that transforms every space.</p>
+        </div>
+
+        <div class="story-category">
+            <span>02 / COMFORT</span>
+            <h3>Sanitaryware</h3>
+            <p>Practical solutions for modern homes.</p>
+        </div>
+
+        <div class="story-category">
+            <span>03 / ESSENTIALS</span>
+            <h3>Electrical Products</h3>
+            <p>Everyday essentials for every project.</p>
+        </div>
+
+        <div class="story-category">
+            <span>04 / LIVING</span>
+            <h3>Home Appliances</h3>
+            <p>Convenience for everyday living.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- MISSION AND VISION -->
+<section class="about-purpose">
+
+    <div class="purpose-heading">
+        <span class="about-label">WHAT GUIDES US</span>
+        <h2>Our Mission & Vision</h2>
+        <p>
+            The principles that guide our service and shape our future.
+        </p>
+    </div>
+
+    <div class="purpose-grid">
+
+        <div class="purpose-card">
+
+            <div class="purpose-icon">🎯</div>
+
+            <span class="purpose-number">01 / OUR MISSION</span>
+
+            <h3>Our Mission</h3>
+
+            <p>
+                To provide quality products, dependable service,
+                and a customer-focused shopping experience while
+                building long-term relationships through trust,
+                honesty, and value.
+            </p>
+
+        </div>
+
+        <div class="purpose-card">
+
+            <div class="purpose-icon">🚀</div>
+
+            <span class="purpose-number">02 / OUR VISION</span>
+
+            <h3>Our Vision</h3>
+
+            <p>
+                To grow into a trusted trading business recognized
+                for customer satisfaction, consistent quality,
+                responsible business practices, and continuous
+                improvement.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- OUR VALUES -->
+
+<section class="about-values">
+
+    <div class="purpose-heading">
+        <span class="about-label">BAYABABA TRADERS · OUR VALUES</span>
+
+        <h2>What We Believe In</h2>
+
+        <p>
+            Strong values create strong customer relationships.
+            Our commitment guides every product we offer and
+            every customer we serve.
+        </p>
+    </div>
+
+    <div class="values-grid">
+
+        <div class="value-card">
+            <div class="value-image quality-image">
+                <span class="value-number">01</span>
+                <span class="value-icon">💎</span>
+            </div>
+            <div class="value-card-content">
+                <span class="value-label">OUR STANDARD</span>
+                <h3>Quality</h3>
+                <p>
+                    We aim to offer quality tiles, marble,
+                    sanitaryware and everyday essentials
+                    that meet our customers' needs.
+                </p>
+                <span class="value-rule"></span>
+            </div>
+        </div>
+
+        <div class="value-card">
+            <div class="value-image trust-image">
+                <span class="value-number">02</span>
+                <span class="value-icon">🤝</span>
+            </div>
+            <div class="value-card-content">
+                <span class="value-label">OUR FOUNDATION</span>
+                <h3>Trust</h3>
+                <p>
+                    We believe in honest communication,
+                    transparent dealings and dependable
+                    service at every step.
+                </p>
+                <span class="value-rule"></span>
+            </div>
+        </div>
+
+        <div class="value-card">
+            <div class="value-image customer-image">
+                <span class="value-number">03</span>
+                <span class="value-icon">❤️</span>
+            </div>
+            <div class="value-card-content">
+                <span class="value-label">OUR PRIORITY</span>
+                <h3>Customer First</h3>
+                <p>
+                    We listen carefully, understand individual
+                    needs and help customers choose the
+                    right products for their spaces.
+                </p>
+                <span class="value-rule"></span>
+            </div>
+        </div>
+
+        <div class="value-card">
+            <div class="value-image growth-image">
+                <span class="value-number">04</span>
+                <span class="value-icon">📈</span>
+            </div>
+            <div class="value-card-content">
+                <span class="value-label">OUR JOURNEY</span>
+                <h3>Growth</h3>
+                <p>
+                    We keep learning, improving our product
+                    range and building stronger relationships
+                    with our community.
+                </p>
+                <span class="value-rule"></span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="values-footer">
+        <span class="footer-line"></span>
+        <p>QUALITY IN EVERY CHOICE. TRUST IN EVERY RELATIONSHIP.</p>
+        <span class="footer-line"></span>
+    </div>
+
+</section>
+
+
+
+<!-- CALL TO ACTION -->
+<section class="about-cta">
+
+    <span class="about-label">LET'S CONNECT</span>
+
+    <h2>
+        Thank You for Choosing<br>
+        <span>BAYABABA TRADERS</span>
+    </h2>
+
+    <p>
+        We look forward to serving you and building a lasting relationship.
+    </p>
+
+    <div class="cta-buttons">
+
+        <a href="{{ url_for('products') }}" class="about-btn">
+            View Products →
+        </a>
+
+        <a href="{{ url_for('contact_us') }}" class="about-btn cta-secondary">
+            Contact Us
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}Customers | Shop Manager{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <div>
+        <span class="eyebrow">CUSTOMER DATABASE</span>
+        <h1>Registered Customers</h1>
+        <p>Manage your shop's customer records.</p>
+    </div>
+
+    <a href="{{ url_for('add_customer') }}" class="primary-btn">
+        + Add Customer
+    </a>
+</section>
+
+<div class="table-card">
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Customer ID</th>
+                    <th>Name</th>
+                    <th>Mobile</th>
+                    <th>Address</th>
+                    <th>Type</th>
+                    <th>Registration Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>#{{ customer.id }}</td>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.phone }}</td>
+                    <td>{{ customer.address }}</td>
+                    <td>
+                        <span class="type-badge">
+                            {{ customer.customer_type }}
+                        </span>
+                    </td>
+                    <td>{{ customer.created_at }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" class="empty-state">
+                        No customers registered yet.
+                        Click "Add Customer" to begin.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

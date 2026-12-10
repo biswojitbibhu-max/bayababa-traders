@@ -1,0 +1,141 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Customer | BAYABABA TRADERS{% endblock %}
+
+{% block content %}
+
+<section class="add-customer-page">
+
+    <div class="customer-form-container">
+
+        <!-- HEADER -->
+        <div class="customer-form-header">
+            <span class="customer-eyebrow">BAYABABA TRADERS</span>
+
+            <h1>Add New Customer</h1>
+
+            <p>
+                Register your customer details to create bills
+                and manage payments easily.
+            </p>
+        </div>
+
+        <!-- FORM CARD -->
+        <div class="customer-form-card">
+
+            <div class="customer-card-heading">
+                <div class="customer-icon">👤</div>
+
+                <div>
+                    <h2>Customer Information</h2>
+                    <p>Enter the customer's details below.</p>
+                </div>
+            </div>
+
+            <form method="POST" action="{{ url_for('add_customer') }}">
+
+                <!-- CUSTOMER NAME -->
+                <div class="customer-field">
+                    <label for="customer_name">
+                        Customer Name <span>*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        id="customer_name"
+                        name="name"
+                        placeholder="Enter customer name"
+                        required
+                    >
+                </div>
+
+                <!-- PHONE AND EMAIL -->
+                <div class="customer-form-row">
+
+                    <div class="customer-field">
+                        <label for="customer_phone">
+                            Phone Number <span>*</span>
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="customer_phone"
+                            name="phone"
+                            placeholder="Enter phone number"
+                            pattern="[0-9]{10}"
+                            maxlength="10"
+                            required
+                        >
+                    </div>
+
+                    <div class="customer-field">
+                        <label for="customer_email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="customer_email"
+                            name="email"
+                            placeholder="Enter email address"
+                        >
+                    </div>
+
+                </div>
+
+                <!-- GST NUMBER -->
+                <div class="customer-field">
+                    <label for="customer_gst">GST Number</label>
+
+                    <input
+                        type="text"
+                        id="customer_gst"
+                        name="gst_number"
+                        placeholder="Enter GST number (if applicable)"
+                        maxlength="15"
+                    >
+                </div>
+
+                <!-- ADDRESS -->
+                <div class="customer-field">
+                    <label for="customer_address">Full Address</label>
+
+                    <textarea
+                        id="customer_address"
+                        name="address"
+                        rows="4"
+                        placeholder="Enter customer address"
+                    ></textarea>
+                </div>
+
+                <!-- BUTTONS -->
+                <div class="customer-form-actions">
+
+                    <a
+                        href="{{ url_for('billing_dashboard') }}"
+                        class="customer-cancel-btn"
+                    >
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="customer-submit-btn">
+                        <span>＋</span> Save Customer
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+        <div class="customer-form-footer">
+            <span>🔒</span>
+            Keep customer information accurate and up to date.
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+

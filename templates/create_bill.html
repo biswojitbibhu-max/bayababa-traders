@@ -1,0 +1,480 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Bill | BAYABABA TRADERS{% endblock %}
+
+{% block content %}
+
+<section class="create-bill-page">
+
+    <div class="create-bill-container">
+
+        <!-- PAGE HEADER -->
+        <div class="create-bill-header">
+            <div>
+                <span class="create-bill-eyebrow">BAYABABA TRADERS</span>
+                <h1>Create New Bill</h1>
+                <p>Select a customer, add products and record payment.</p>
+            </div>
+
+            <div class="create-bill-header-icon">🧾</div>
+        </div>
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="create-bill-messages">
+                    {% for category, message in messages %}
+                        <div class="create-bill-message {{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('create_bill') }}"
+              id="createBillForm">
+
+            <!-- CUSTOMER DETAILS -->
+            <div class="create-bill-card">
+
+                <div class="create-bill-card-heading">
+                    <span class="bill-step">01</span>
+                    <div>
+                        <h2>Customer Details</h2>
+                        <p>Select the customer for this bill.</p>
+                    </div>
+                </div>
+
+                <div class="create-bill-field">
+                    <label for="customer_id">Select Customer <span>*</span></label>
+
+                    <select id="customer_id" name="customer_id" required>
+                        <option value="">Choose a customer</option>
+
+                        {% for customer in customers %}
+                            <option value="{{ customer.id }}">
+                                {{ customer.name }} — {{ customer.phone }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+                    {% if not customers %}
+                        <p class="create-bill-hint">
+                            No customers found.
+                            <a href="{{ url_for('add_customer') }}">Add a customer first.</a>
+                        </p>
+                    {% endif %}
+                </div>
+
+                <div class="create-bill-add-link">
+                    <a href="{{ url_for('add_customer') }}">＋ Add New Customer</a>
+                </div>
+
+            </div>
+
+            <!-- PRODUCT DETAILS -->
+            <div class="create-bill-card">
+
+                <div class="create-bill-card-heading">
+                    <span class="bill-step">02</span>
+                    <div>
+                        <h2>Product Details</h2>
+                        <p>Add the products and quantities for this bill.</p>
+                    </div>
+                </div>
+
+                <div id="billItems">
+
+                    <div class="bill-item-row">
+
+                        <div class="create-bill-field bill-product-field">
+                            <label>Product <span>*</span></label>
+
+                            <select name="product_id[]" class="bill-product-select" required>
+                                <option value="">Select product</option>
+
+                                {% for product in products %}
+                                    <option
+                                        value="{{ product.id }}"
+                                        data-price="{{ product.price }}"
+                                        data-stock="{{ product.stock }}"
+                                    >
+                                        {{ product.name }} — ₹{{ "%.2f"|format(product.price|float) }}
+                                        (Stock: {{ product.stock }})
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="create-bill-field bill-quantity-field">
+                            <label>Quantity <span>*</span></label>
+
+                            <input
+                                type="number"
+                                name="quantity[]"
+                                class="bill-quantity-input"
+                                min="1"
+                                step="1"
+                                value="1"
+                                required
+                            >
+                        </div>
+
+                        <div class="create-bill-field bill-price-field">
+                            <label>Unit Price</label>
+
+                            <input
+                                type="text"
+                                class="bill-unit-price"
+                                value="₹0.00"
+                                readonly
+                            >
+                        </div>
+
+                        <div class="create-bill-field bill-total-field">
+                            <label>Line Total</label>
+
+                            <input
+                                type="text"
+                                class="bill-line-total"
+                                value="₹0.00"
+                                readonly
+                            >
+                        </div>
+
+                        <button
+                            type="button"
+                            class="bill-remove-item"
+                            aria-label="Remove product"
+                            title="Remove product"
+                        >×</button>
+
+                    </div>
+
+                </div>
+
+                <button type="button" id="addBillItem" class="bill-add-item-btn">
+                    ＋ Add Another Product
+                </button>
+
+                {% if not products %}
+                    <p class="create-bill-hint">
+                        No products found.
+                        <a href="{{ url_for('add_product') }}">Add a product first.</a>
+                    </p>
+                {% endif %}
+
+            </div>
+
+            <!-- BILL TOTALS -->
+            <div class="create-bill-card">
+
+                <div class="create-bill-card-heading">
+                    <span class="bill-step">03</span>
+                    <div>
+                        <h2>Bill Summary</h2>
+                        <p>Review the amount before saving the bill.</p>
+                    </div>
+                </div>
+
+                <div class="bill-summary">
+
+                    <div class="bill-summary-row">
+                        <span>Subtotal</span>
+                        <strong id="billSubtotal">₹0.00</strong>
+                    </div>
+
+                    <div class="bill-summary-row bill-discount-row">
+                        <label for="billDiscount">Discount (₹)</label>
+                        <input
+                            type="number"
+                            id="billDiscount"
+                            name="discount"
+                            min="0"
+                            step="0.01"
+                            value="0"
+                        >
+                    </div>
+
+                    <div class="bill-summary-row bill-grand-total">
+                        <span>Grand Total</span>
+                        <strong id="billGrandTotal">₹0.00</strong>
+                    </div>
+
+                </div>
+
+                <input type="hidden" name="subtotal" id="subtotalInput" value="0">
+                <input type="hidden" name="total_amount" id="totalAmountInput" value="0">
+
+            </div>
+
+            <!-- PAYMENT DETAILS -->
+            <div class="create-bill-card">
+
+                <div class="create-bill-card-heading">
+                    <span class="bill-step">04</span>
+                    <div>
+                        <h2>Payment Details</h2>
+                        <p>Record the payment received from the customer.</p>
+                    </div>
+                </div>
+
+                <div class="create-bill-payment-grid">
+
+                    <div class="create-bill-field">
+                        <label for="payment_method">Payment Method <span>*</span></label>
+
+                        <select id="payment_method" name="payment_method" required>
+                            <option value="Cash">Cash</option>
+                            <option value="UPI">UPI</option>
+                            <option value="Card">Card</option>
+                            <option value="Bank Transfer">Bank Transfer</option>
+                            <option value="Credit">Credit / Pay Later</option>
+                        </select>
+                    </div>
+
+                    <div class="create-bill-field">
+                        <label for="paid_amount">Amount Paid (₹) <span>*</span></label>
+
+                        <input
+                            type="number"
+                            id="paid_amount"
+                            name="paid_amount"
+                            min="0"
+                            step="0.01"
+                            value="0"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="bill-payment-preview">
+
+                    <div>
+                        <span>Amount Due</span>
+                        <strong id="billDueAmount">₹0.00</strong>
+                    </div>
+
+                    <div>
+                        <span>Payment Status</span>
+                        <strong id="billPaymentStatus">Unpaid</strong>
+                    </div>
+
+                </div>
+
+                <p class="create-bill-hint">
+                    The server must validate the payment and calculate the final totals
+                    before saving the bill.
+                </p>
+
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="create-bill-actions">
+
+                <a href="{{ url_for('billing_dashboard') }}"
+                   class="create-bill-cancel">
+                    Cancel
+                </a>
+
+                <button type="submit" class="create-bill-submit">
+                    ✓ Create Bill
+                </button>
+
+            </div>
+
+        </form>
+
+        <div class="create-bill-footer">
+            <a href="{{ url_for('billing_dashboard') }}">
+                ← Back to Billing Dashboard
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BILL CALCULATION PREVIEW -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const billItems = document.getElementById("billItems");
+    const addButton = document.getElementById("addBillItem");
+    const discountInput = document.getElementById("billDiscount");
+    const paidInput = document.getElementById("paid_amount");
+    const paymentMethod = document.getElementById("payment_method");
+    const form = document.getElementById("createBillForm");
+
+    function money(value) {
+        return "₹" + value.toFixed(2);
+    }
+
+    function updateBill() {
+        let subtotal = 0;
+
+        billItems.querySelectorAll(".bill-item-row").forEach(function (row) {
+            const select = row.querySelector(".bill-product-select");
+            const quantityInput = row.querySelector(".bill-quantity-input");
+            const priceOutput = row.querySelector(".bill-unit-price");
+            const totalOutput = row.querySelector(".bill-line-total");
+
+            const option = select.options[select.selectedIndex];
+            const price = option && option.dataset.price
+                ? Number(option.dataset.price)
+                : 0;
+            const stock = option && option.dataset.stock !== undefined
+                ? Number(option.dataset.stock)
+                : 0;
+            const quantity = Math.max(0, Number(quantityInput.value) || 0);
+
+            priceOutput.value = money(price);
+            totalOutput.value = money(price * quantity);
+            subtotal += price * quantity;
+
+            if (select.value && quantity > stock) {
+                quantityInput.setCustomValidity(
+                    "Quantity exceeds available stock (" + stock + ")."
+                );
+            } else {
+                quantityInput.setCustomValidity("");
+            }
+        });
+
+        const discount = Math.max(0, Number(discountInput.value) || 0);
+        const total = Math.max(0, subtotal - discount);
+        const paid = Math.max(0, Number(paidInput.value) || 0);
+        const due = Math.max(0, total - paid);
+
+        document.getElementById("billSubtotal").textContent = money(subtotal);
+        document.getElementById("billGrandTotal").textContent = money(total);
+        document.getElementById("billDueAmount").textContent = money(due);
+
+        document.getElementById("subtotalInput").value = subtotal.toFixed(2);
+        document.getElementById("totalAmountInput").value = total.toFixed(2);
+
+        let status = "Unpaid";
+
+        if (paid >= total && total > 0) {
+            status = "Paid";
+        } else if (paid > 0 && paid < total) {
+            status = "Partially Paid";
+        } else if (total === 0) {
+            status = "No Amount Due";
+        }
+
+        document.getElementById("billPaymentStatus").textContent = status;
+    }
+
+    function addProductRow() {
+        const firstRow = billItems.querySelector(".bill-item-row");
+        const newRow = firstRow.cloneNode(true);
+
+        newRow.querySelector(".bill-product-select").value = "";
+        newRow.querySelector(".bill-quantity-input").value = "1";
+        newRow.querySelector(".bill-unit-price").value = "₹0.00";
+        newRow.querySelector(".bill-line-total").value = "₹0.00";
+        newRow.querySelector(".bill-quantity-input").setCustomValidity("");
+
+        billItems.appendChild(newRow);
+        updateBill();
+    }
+
+    addButton.addEventListener("click", addProductRow);
+
+    billItems.addEventListener("change", function (event) {
+        if (event.target.matches(".bill-product-select")) {
+            const selectedId = event.target.value;
+
+            if (selectedId) {
+                const duplicate = Array.from(
+                    billItems.querySelectorAll(".bill-product-select")
+                ).some(function (select) {
+                    return select !== event.target && select.value === selectedId;
+                });
+
+                if (duplicate) {
+                    event.target.setCustomValidity(
+                        "This product is already added. Change its quantity instead."
+                    );
+                } else {
+                    event.target.setCustomValidity("");
+                }
+            }
+
+            updateBill();
+        }
+    });
+
+    billItems.addEventListener("input", function (event) {
+        if (event.target.matches(".bill-quantity-input")) {
+            updateBill();
+        }
+    });
+
+    billItems.addEventListener("click", function (event) {
+        const removeButton = event.target.closest(".bill-remove-item");
+
+        if (!removeButton) return;
+
+        const rows = billItems.querySelectorAll(".bill-item-row");
+
+        if (rows.length > 1) {
+            removeButton.closest(".bill-item-row").remove();
+            updateBill();
+        }
+    });
+
+    discountInput.addEventListener("input", updateBill);
+    paidInput.addEventListener("input", updateBill);
+
+    form.addEventListener("submit", function (event) {
+        updateBill();
+
+        if (Number(discountInput.value) < 0) {
+            discountInput.setCustomValidity("Discount cannot be negative.");
+        } else {
+            discountInput.setCustomValidity("");
+        }
+
+        if (Number(paidInput.value) < 0) {
+            paidInput.setCustomValidity("Payment cannot be negative.");
+        } else {
+            paidInput.setCustomValidity("");
+        }
+
+        const subtotal = Number(document.getElementById("subtotalInput").value);
+        const total = Number(document.getElementById("totalAmountInput").value);
+        const paid = Number(paidInput.value);
+
+        if (subtotal <= 0) {
+            event.preventDefault();
+            alert("Please add at least one product with a valid quantity.");
+            return;
+        }
+
+        if (Number(discountInput.value) > subtotal) {
+            event.preventDefault();
+            alert("Discount cannot be greater than the subtotal.");
+            return;
+        }
+
+        if (paid > total) {
+            event.preventDefault();
+            alert("Amount paid cannot exceed the bill total.");
+            return;
+        }
+
+        if (!form.checkValidity()) {
+            event.preventDefault();
+            form.reportValidity();
+        }
+    });
+
+    updateBill();
+});
+</script>
+
+{% endblock %}

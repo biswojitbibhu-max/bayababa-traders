@@ -1,0 +1,80 @@
+
+{% extends "base.html" %}
+
+{% block title %}Our Products | Bayababa Traders{% endblock %}
+
+{% block content %}
+
+<section class="products-page">
+
+    <div class="products-hero">
+        <span>WELCOME TO BAYABABA TRADERS</span>
+        <h1>Our Products Collection</h1>
+        <p>
+            Explore our Products collection and find the right
+            Product for your House and Construction needs.
+        </p>
+    </div>
+
+    <div class="products-container">
+
+        <div class="products-heading">
+            <h2>Available Products</h2>
+            <p>Explore our collection</p>
+        </div>
+
+        <div class="products-grid">
+
+            <div class="product-card">
+                <img src="../static/kajaria.webp" alt="">
+                     alt="Cow">
+                <div class="product-info">
+                    <span class="product-category">CATTLE</span>
+                    <h3>Healthy Cow</h3>
+                    <p>Suitable for dairy farming and agricultural needs.</p>
+                    <a href="{{ url_for('contact_us') }}"
+                       class="product-btn">Enquire Now</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../static/kajaria2.jpg" alt="">>
+                <div class="product-info">
+                    <span class="product-category">Kajaria</span>
+                    <h3>Healthy Buffalo</h3>
+                    <p>Explore our buffalo collection for dairy farming.</p>
+                    <a href="{{ url_for('contact_us') }}"
+                       class="product-btn">Enquire Now</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../static/kajaria3.jpg" alt="">
+                     alt="Calf">
+                <div class="product-info">
+                    <span class="product-category">CATTLE</span>
+                    <h3>Young Calf</h3>
+                    <p>Contact us for details about available calves.</p>
+                    <a href="{{ url_for('contact_us') }}"
+                       class="product-btn">Enquire Now</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="../static/kajaria4.jpg" alt="">
+                     alt="Bull">
+                <div class="product-info">
+                    <span class="product-category">CATTLE</span>
+                    <h3>Strong Bull</h3>
+                    <p>Ask us about availability and cattle details.</p>
+                    <a href="{{ url_for('contact_us') }}"
+                       class="product-btn">Enquire Now</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

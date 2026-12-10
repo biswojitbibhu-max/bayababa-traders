@@ -1,0 +1,277 @@
+
+{% extends "base.html" %}
+
+{% block title %}Account Reports | BAYABABA TRADERS{% endblock %}
+
+{% block content %}
+
+<section class="account-reports-page">
+    <div class="reports-container">
+
+        <!-- PAGE HEADER -->
+        <header class="reports-header">
+            <div>
+                <span class="reports-eyebrow">BAYABABA TRADERS</span>
+                <h1>Account <span>Reports</span></h1>
+                <p>Analyze income, expenses, transfers and account balances.</p>
+            </div>
+
+            <button type="button" class="reports-print-btn"
+                    onclick="window.print()">
+                Print Report
+            </button>
+        </header>
+
+        <!-- DATE FILTER -->
+        <div class="reports-filter-card">
+            <form method="GET" action="{{ url_for('account_reports') }}"
+                  class="reports-filter-form">
+
+                <div class="reports-field">
+                    <label for="from_date">From Date</label>
+                    <input type="date" id="from_date" name="from_date"
+                           value="{{ request.args.get('from_date', '') }}">
+                </div>
+
+                <div class="reports-field">
+                    <label for="to_date">To Date</label>
+                    <input type="date" id="to_date" name="to_date"
+                           value="{{ request.args.get('to_date', '') }}">
+                </div>
+
+                <div class="reports-field">
+                    <label for="account_id">Account</label>
+                    <select id="account_id" name="account_id">
+                        <option value="">All Accounts</option>
+                        {% for account in accounts|default([]) %}
+                        <option value="{{ account['id'] }}"
+                            {% if request.args.get('account_id', '')|string == account['id']|string %}selected{% endif %}>
+                            {{ account['account_name'] }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="reports-filter-actions">
+                    <button type="submit" class="reports-apply-btn">
+                        Apply Filters
+                    </button>
+
+                    <a href="{{ url_for('account_reports') }}"
+                       class="reports-clear-btn">
+                        Clear
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <!-- FINANCIAL SUMMARY -->
+        <div class="reports-summary-grid">
+
+            <div class="report-summary-card income-summary">
+                <div class="report-summary-top">
+                    <span>Total Income</span>
+                    <span class="report-summary-icon">↗</span>
+                </div>
+                <h2>₹{{ "%.2f"|format(total_income|default(0)|float) }}</h2>
+                <p>Income recorded in the selected period</p>
+            </div>
+
+            <div class="report-summary-card expense-summary">
+                <div class="report-summary-top">
+                    <span>Total Expenses</span>
+                    <span class="report-summary-icon">↘</span>
+                </div>
+                <h2>₹{{ "%.2f"|format(total_expenses|default(0)|float) }}</h2>
+                <p>Expenses recorded in the selected period</p>
+            </div>
+
+            <div class="report-summary-card profit-summary">
+                <div class="report-summary-top">
+                    <span>Net Movement</span>
+                    <span class="report-summary-icon">₹</span>
+                </div>
+                <h2>₹{{ "%.2f"|format(net_movement|default(0)|float) }}</h2>
+                <p>Income minus expenses</p>
+            </div>
+
+            <div class="report-summary-card transfer-summary">
+                <div class="report-summary-top">
+                    <span>Total Transfers</span>
+                    <span class="report-summary-icon">⇄</span>
+                </div>
+                <h2>₹{{ "%.2f"|format(total_transfers|default(0)|float) }}</h2>
+                <p>Internal transfers recorded</p>
+            </div>
+
+        </div>
+
+        <!-- REPORT TABLE -->
+        <div class="reports-card">
+
+            <div class="reports-card-header">
+                <div>
+                    <h2>Transaction Report</h2>
+                    <p>Financial activity for the selected period.</p>
+                </div>
+
+                <span class="reports-count">
+                    {{ transactions|default([])|length }} Records
+                </span>
+            </div>
+
+            <div class="reports-table-wrapper">
+                <table class="reports-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date</th>
+                            <th>Reference</th>
+                            <th>Account</th>
+                            <th>Description</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for transaction in transactions|default([]) %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+
+                            <td>
+                                {{ transaction['transaction_date']|default(transaction['created_at']|default('—')) }}
+                            </td>
+
+                            <td>
+                                {{ transaction['reference_number']|default(transaction['reference']|default('—')) }}
+                            </td>
+
+                            <td>
+                                {{ transaction['account_name']|default('—') }}
+                            </td>
+
+                            <td class="report-description">
+                                {{ transaction['description']|default('—') }}
+                            </td>
+
+                            <td>
+                                {% set report_type = transaction['transaction_type']|default(transaction['type']|default('Other')) %}
+                                <span class="report-type-badge
+                                    {% if report_type|lower == 'income' %}report-income
+                                    {% elif report_type|lower == 'expense' %}report-expense
+                                    {% elif report_type|lower == 'transfer' %}report-transfer
+                                    {% else %}report-other{% endif %}">
+                                    {{ report_type }}
+                                </span>
+                            </td>
+
+                            <td class="report-amount">
+                                ₹{{ "%.2f"|format(transaction['amount']|default(0)|float) }}
+                            </td>
+
+                            <td>
+                                {{ transaction['status']|default('Completed') }}
+                            </td>
+                        </tr>
+
+                        {% else %}
+                        <tr>
+                            <td colspan="8" class="reports-empty">
+                                <div class="reports-empty-icon">▤</div>
+                                <h3>No report data found</h3>
+                                <p>
+                                    No transactions match the selected filters.
+                                    Try a different date range or account.
+                                </p>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="reports-table-footer">
+                <span>
+                    Showing {{ transactions|default([])|length }} record(s)
+                </span>
+                <span>
+                    Net Movement:
+                    <strong>
+                        ₹{{ "%.2f"|format(net_movement|default(0)|float) }}
+                    </strong>
+                </span>
+            </div>
+        </div>
+
+        <!-- ACCOUNT BALANCES -->
+        <div class="reports-card account-balances-card">
+
+            <div class="reports-card-header">
+                <div>
+                    <h2>Account Balances</h2>
+                    <p>Current balances for your configured accounts.</p>
+                </div>
+
+                <a href="{{ url_for('account_setup') }}"
+                   class="reports-secondary-btn">
+                    Manage Accounts
+                </a>
+            </div>
+
+            <div class="account-balance-grid">
+                {% for account in accounts|default([]) %}
+                <div class="account-balance-item">
+                    <div class="balance-account-icon">₹</div>
+
+                    <div class="balance-account-details">
+                        <h3>{{ account['account_name'] }}</h3>
+                        <p>{{ account['account_type']|default('Business Account') }}</p>
+                    </div>
+
+                    <strong>
+                        ₹{{ "%.2f"|format(account['balance']|default(account['current_balance']|default(0))|float) }}
+                    </strong>
+                </div>
+                {% else %}
+                <div class="reports-empty">
+                    <p>No accounts have been configured yet.</p>
+                    <a href="{{ url_for('account_setup') }}">
+                        Create your first account
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+        <!-- QUICK LINKS -->
+        <nav class="reports-quick-links">
+            <a href="{{ url_for('accounts_dashboard') }}">
+                ← Accounts Dashboard
+            </a>
+
+            <a href="{{ url_for('account_setup') }}">
+                Account Setup
+            </a>
+
+            <a href="{{ url_for('account_transactions') }}">
+                Account Transactions
+            </a>
+
+            <a href="{{ url_for('add_expense') }}">
+                Add Expense
+            </a>
+
+            <a href="{{ url_for('transfer_funds') }}">
+                Transfer Funds
+            </a>
+        </nav>
+
+    </div>
+</section>
+
+
+
+{% endblock %}

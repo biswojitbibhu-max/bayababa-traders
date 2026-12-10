@@ -1,0 +1,15 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+.env*
+!.env.example
+
+.vercel/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+shop-backup*
+app.py.before-render-backup
